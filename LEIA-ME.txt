@@ -1,0 +1,22 @@
+LAPA ROLEPLAY | TELAGEM
+
+COMO COLOCAR NO AR (Render, grátis, já vem com https)
+1. Crie uma conta em github.com e um repositório novo. Envie todos os arquivos desta pasta.
+2. Crie uma conta em render.com > New > Web Service > conecte o repositório.
+3. Build Command: npm install
+   Start Command: npm start
+4. Clique em Create. Em alguns minutos o Render mostra o link (https://....onrender.com).
+5. Se quiser um endereço seu (ex.: telagem.laparoleplay.com.br), use "Custom Domains" no Render.
+
+OUTROS LUGARES: qualquer VPS ou hospedagem com Node 18+ serve (Railway, Fly.io, VPS com Nginx).
+  npm install
+  npm start        (porta 3000, ou a definida na variável PORT)
+
+IMPORTANTE
+- O site precisa abrir em HTTPS. Em http comum o navegador bloqueia o compartilhamento de tela
+  (só funciona em http no próprio computador, em localhost).
+- WebSocket precisa estar liberado no proxy/hospedagem (Render, Railway e Fly já liberam).
+
+REDES DIFÍCEIS (opcional)
+Se algum jogador não conectar (rede de empresa, 4G), configure um servidor TURN com as variáveis:
+  TURN_URL=turn:seu-servidor:3478   TURN_USER=usuario   TURN_PASS=senha

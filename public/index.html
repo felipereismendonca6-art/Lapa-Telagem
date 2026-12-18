@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lapa Roleplay | Telagem</title>
+<link rel="icon" href="/favicon.ico">
+<meta name="claude:search" content="Site de telagem da Lapa Roleplay, servidor de FiveM. A pessoa compartilha a tela pelo navegador para a staff conferir, sem instalar nada. Visual escuro com azul elétrico e a logo dos Arcos da Lapa. Parecido com sites de transmissão de tela de servidores de roleplay.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#040a18;--bg2:#091630;--card:#0b1a38;--line:#1b3566;--blue:#1e90ff;--blue2:#5cb4ff;--txt:#eef4ff;--mut:#8fa6cc;--ok:#3ddc97;--bad:#ff6b6b;
+--logo:url(/assets/logo.webp);--bgimg:url(/assets/bg.webp);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--txt);font:500 16px/1.55 Barlow,system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.bg{position:fixed;inset:0;z-index:-1;background:var(--bgimg) center/cover no-repeat;opacity:.75}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,10,24,.55),rgba(4,10,24,.82) 70%,var(--bg))}
+h1,h2,h3,.brand b,button{font-family:"Russo One",Barlow,sans-serif;font-weight:400}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:20px;padding:12px max(20px,4vw);background:rgba(4,10,24,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--txt);text-decoration:none}
+.logo{width:50px;height:50px;border-radius:12px;background:var(--logo) center/cover;border:2px solid var(--blue);flex:none}
+.brand b{font-size:19px;letter-spacing:.5px;line-height:1}.brand small{display:block;color:var(--blue2);font:600 12px Barlow;letter-spacing:4px}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--mut);text-decoration:none;padding:8px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{color:var(--txt);background:var(--bg2)}
+a.cta{color:#fff;background:var(--blue)}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+main{max-width:1080px;margin:0 auto;padding:0 max(20px,4vw)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:64px 0 72px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--blue2);font-size:14px;background:rgba(30,144,255,.08)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 var(--blue);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(38px,6.4vw,70px);line-height:1.02;margin:18px 0 16px;text-transform:uppercase;transform:skewX(-6deg);text-shadow:4px 4px 0 var(--blue)}
+.lead{color:var(--mut);font-size:18px;max-width:46ch;margin:0 0 22px}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:52ch}
+ul.ticks li{padding-left:30px;position:relative;color:var(--mut)}ul.ticks li b{color:var(--txt);font-weight:600}
+ul.ticks li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:5px;background:var(--blue);transform:rotate(45deg) scale(.7)}
+.card{background:linear-gradient(180deg,var(--card),#081430);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 0 0 1px rgba(30,144,255,.08),0 24px 70px rgba(0,60,160,.35)}
+.card h2{font-size:24px;margin:0 0 4px}.card p{margin:0 0 18px;color:var(--mut)}
+label{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin:14px 0 6px}
+input,textarea{width:100%;background:#050e22;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:13px 14px;font:500 16px Barlow,sans-serif}
+textarea{min-height:92px;resize:vertical;font:12px/1.4 ui-monospace,Menlo,monospace;word-break:break-all}
+input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,144,255,.25)}
+button{cursor:pointer;border:0;border-radius:10px;padding:14px 18px;font-size:16px;color:#fff;background:var(--blue);width:100%;transition:transform .12s,background .12s}
+button:hover{background:#3aa0ff}button:active{transform:scale(.98)}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}button.ghost:hover{background:var(--bg2)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);margin:20px 0 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.msg{min-height:22px;margin-top:12px;font-size:14px;color:var(--bad)}.msg.ok{color:var(--ok)}
+.room{padding:36px 0 64px}.room[hidden],#home[hidden]{display:none}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:18px}.rhead h2{margin:0;font-size:28px}
+.st{margin-left:auto;padding:6px 14px;border-radius:99px;border:1px solid var(--line);color:var(--mut);font-size:14px}
+.st.on{color:var(--ok);border-color:var(--ok)}.st.off{color:var(--bad);border-color:var(--bad)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.screen{aspect-ratio:16/9;background:#02060f;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;place-items:center;color:var(--mut);text-align:center;padding:12px}
+.screen video{width:100%;height:100%;object-fit:contain;background:#000}
+.step{border-left:3px solid var(--blue);padding-left:14px;margin:0 0 18px}.step h3{margin:0 0 4px;font-size:17px}.step p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.row{display:flex;gap:10px;margin-top:10px}.row button{width:auto;flex:1}
+section.info{padding:56px 0;border-top:1px solid var(--line)}
+section.info h2{font-size:32px;margin:0 0 24px;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}.steps h3{margin:0 0 8px;font-size:19px;color:var(--blue2)}.steps p{margin:0;color:var(--mut)}
+section.info>p{max-width:70ch;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:26px max(20px,4vw);color:var(--mut);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media(max-width:860px){.hero,.grid,.steps{grid-template-columns:1fr}.hero{padding-top:36px;gap:32px}nav a:not(.cta){display:none}}
+@media(prefers-reduced-motion:reduce){.pill i{animation:none}html{scroll-behavior:auto}}
+.boxes{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.boxes input,.boxes span{width:100%;aspect-ratio:1;padding:0;text-align:center;font:400 clamp(22px,4vw,30px) "Russo One",sans-serif;text-transform:uppercase;border-radius:12px}
+.boxes input{caret-color:var(--blue2)}
+.boxes span{display:grid;place-items:center;background:#050e22;border:1px solid var(--blue);color:var(--txt);box-shadow:0 0 18px rgba(30,144,255,.25) inset}
+.boxes.show{margin:6px 0 4px}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header>
+  <a class="brand" href="#inicio" aria-label="Lapa Roleplay"><span class="logo" role="img" aria-label="Logo da Lapa Roleplay"></span><span><b>LAPA</b><small>ROLEPLAY</small></span></a>
+  <nav><a href="#inicio">Início</a><a href="#como-funciona">Como funciona</a><a href="#privacidade">Privacidade</a><a class="cta" href="https://discord.gg/laparoleplay" target="_blank" rel="noopener">Nosso Discord</a></nav>
+</header>
+<main id="inicio">
+  <div id="home" class="hero">
+    <div>
+      <span class="pill"><i></i>Lapa Roleplay | Telagem</span>
+      <h1>Compartilhe sua tela. A staff confere.</h1>
+      <p class="lead">A staff cria uma sala e passa o código de 6 caracteres. Você digita o código e transmite sua tela direto pelo navegador, sem instalar nada e sem criar conta.</p>
+      <ul class="ticks">
+        <li><b>Rápido.</b> Sua tela no ar em segundos.</li>
+        <li><b>Direto e seguro.</b> A imagem vai de você para a staff e não fica gravada.</li>
+        <li><b>Você no controle.</b> O navegador pede sua permissão e você encerra quando quiser.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Entrar ou criar uma sala</h2>
+      <p>Escolha seu nome para começar.</p>
+      <label for="nome"><span>Seu nome</span><span id="cnt">0/24</span></label>
+      <input id="nome" maxlength="24" autocomplete="nickname" placeholder="Nome ou ID no servidor">
+      <div style="height:14px"></div>
+      <button id="bCriar">Criar nova sala</button>
+      <div class="or">Ou</div>
+      <label id="lbCod"><span>Código da sala</span></label>
+      <div class="boxes" id="entrada" role="group" aria-labelledby="lbCod"></div>
+      <div style="height:14px"></div>
+      <button id="bEntrar" class="ghost">Entrar e compartilhar tela</button>
+      <div class="msg" id="msgHome" role="status"></div>
+    </div>
+  </div>
+
+  <section id="host" class="room" hidden>
+    <div class="rhead"><h2 id="hTitulo">Sala da staff</h2><span class="st" id="hSt">Aguardando jogador</span></div>
+    <div class="grid">
+      <div class="screen" id="hTela"><span>A tela do jogador aparece aqui assim que ele conectar.</span></div>
+      <div>
+        <div class="step"><h3>Código da sala</h3><p>Passe este código ao jogador. Ele digita no campo “Código da sala”.</p>
+          <div class="boxes show" id="hCodigo" aria-live="polite"></div>
+          <div class="row"><button id="bCopia">Copiar código</button><button id="bSairH" class="ghost">Encerrar sala</button></div></div>
+        <div class="msg" id="msgH" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guest" class="room" hidden>
+    <div class="rhead"><h2 id="gTitulo">Você está transmitindo</h2><span class="st" id="gSt">Conectando</span></div>
+    <div class="grid">
+      <div class="screen" id="gTela"><span>Prévia da sua tela</span></div>
+      <div>
+        <div class="step"><h3>Sua tela está sendo enviada</h3><p>Só aparece para a staff o que você escolheu compartilhar. Clique em parar quando a telagem terminar.</p>
+          <div class="row"><button id="bSairG" class="ghost">Parar transmissão</button></div></div>
+        <div class="msg" id="msgG" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="como-funciona">
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div><h3>A staff cria a sala</h3><p>Informe seu nome, clique em criar e passe o código de 6 caracteres ao jogador.</p></div>
+      <div><h3>O jogador entra</h3><p>Ele digita o código, clica em entrar e escolhe a tela que vai compartilhar.</p></div>
+      <div><h3>A telagem começa</h3><p>A staff vê a tela ao vivo, com áudio quando o navegador permitir.</p></div>
+    </div>
+    <p style="margin-top:18px">Use computador com Chrome, Edge ou Firefox. Celulares não deixam compartilhar a tela pelo navegador.</p>
+  </section>
+
+  <section class="info" id="privacidade">
+    <h2>Privacidade</h2>
+    <p>A imagem vai direto do seu computador para o da staff e nada é gravado. O servidor só ajuda a ligar os dois e guarda o código da sala até ela ser encerrada. Quando você clica em parar ou fecha a aba, a transmissão acaba.</p>
+  </section>
+</main>
+<footer><span>© 2026 Lapa Roleplay. Todos os direitos reservados.</span><a href="https://discord.gg/laparoleplay" target="_blank" rel="noopener" style="color:var(--blue2)">Nosso Discord</a></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+let ws=null,pc=null,local=null,ice=null,ping=null,pend=[],role=null;
+const say=(el,t,ok)=>{el.textContent=t;el.className="msg"+(ok?" ok":"")};
+const view=v=>{["host","guest"].forEach(i=>$("#"+i).hidden=i!==v);$("#home").style.display=v?"none":"";scrollTo(0,0)};
+$("#nome").addEventListener("input",e=>$("#cnt").textContent=e.target.value.length+"/24");
+
+/* Quadradinhos do código */
+const entrada=$("#entrada");
+for(let i=0;i<6;i++){const b=document.createElement("input");b.maxLength=1;b.autocomplete="off";b.autocapitalize="characters";b.spellcheck=false;b.setAttribute("aria-label","Caractere "+(i+1)+" do código");entrada.append(b)}
+const cx=[...entrada.children],clean=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,"");
+cx.forEach((b,i)=>{
+  b.addEventListener("input",()=>{b.value=clean(b.value).slice(-1);if(b.value&&cx[i+1])cx[i+1].focus()});
+  b.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!b.value&&cx[i-1]){cx[i-1].focus();cx[i-1].value=""}if(e.key==="ArrowLeft"&&cx[i-1])cx[i-1].focus();if(e.key==="ArrowRight"&&cx[i+1])cx[i+1].focus();if(e.key==="Enter")$("#bEntrar").click()});
+  b.addEventListener("paste",e=>{e.preventDefault();const t=clean((e.clipboardData||window.clipboardData).getData("text")).slice(0,6);[...t].forEach((c,k)=>cx[k].value=c);(cx[Math.min(t.length,5)]).focus()});
+});
+const codigo=()=>cx.map(b=>b.value).join("");
+function mostraCodigo(c){const h=$("#hCodigo");h.innerHTML="";[...c].forEach(ch=>{const s=document.createElement("span");s.textContent=ch;h.append(s)})}
+
+/* Conexão com o servidor */
+function conectar(){return new Promise(async(ok,no)=>{
+  try{ice=ice||await (await fetch("/config")).json()}catch(e){return no()}
+  ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/ws");
+  ws.onopen=()=>{ping=setInterval(()=>send({t:"ping"}),25000);ok()};ws.onerror=()=>no();
+  ws.onmessage=e=>msg(JSON.parse(e.data));
+  ws.onclose=()=>{clearInterval(ping);if(role)estado("Conexão com o servidor perdida","off")};
+})}
+const send=o=>ws&&ws.readyState===1&&ws.send(JSON.stringify(o));
+const estado=(t,c)=>{const el=role==="host"?$("#hSt"):$("#gSt");el.textContent=t;el.className="st"+(c?" "+c:"")};
+
+function novoPc(){
+  if(pc)pc.close();pend=[];pc=new RTCPeerConnection(ice);
+  pc.onicecandidate=e=>e.candidate&&send({t:"sig",d:{c:e.candidate}});
+  pc.onconnectionstatechange=()=>{const s=pc.connectionState;
+    if(s==="connected")estado(role==="host"?"Transmissão ao vivo":"Transmitindo para a staff","on");
+    else if(s==="failed")estado("Falha na conexão. Tente criar outra sala.","off");
+    else if(s==="disconnected")estado("Conexão instável…","")};
+}
+async function msg(m){
+  if(m.t==="created"){role="host";mostraCodigo(m.code);$("#hTitulo").textContent="Sala de "+$("#nome").value.trim();view("host");say($("#msgH"),"Sala criada. Passe o código ao jogador.",1)}
+  else if(m.t==="peer"){say($("#msgH"),"Jogador entrou. Conectando…",1);estado("Conectando");novoPc();
+    pc.addTransceiver("video",{direction:"recvonly"});pc.addTransceiver("audio",{direction:"recvonly"});
+    const ms=new MediaStream();pc.ontrack=e=>{ms.addTrack(e.track);let v=$("#hTela video");if(!v){$("#hTela").innerHTML="";v=document.createElement("video");v.autoplay=true;v.playsInline=true;v.controls=true;$("#hTela").append(v)}v.srcObject=ms;v.play().catch(()=>{})};
+    await pc.setLocalDescription(await pc.createOffer());send({t:"sig",d:{s:pc.localDescription}})}
+  else if(m.t==="joined"){role="guest";$("#gTitulo").textContent=$("#nome").value.trim()+", você está transmitindo";estado("Aguardando a staff");
+    const v=document.createElement("video");v.autoplay=true;v.muted=true;v.playsInline=true;v.srcObject=new MediaStream(local.getVideoTracks());$("#gTela").innerHTML="";$("#gTela").append(v);
+    local.getVideoTracks()[0].onended=sair;view("guest");say($("#msgG"),"Conectado à sala. Aguarde a staff.",1)}
+  else if(m.t==="sig"){const d=m.d;
+    if(d.s){
+      if(d.s.type==="offer"){novoPc();await pc.setRemoteDescription(d.s);
+        for(const tr of pc.getTransceivers()){const t=local.getTracks().find(x=>x.kind===tr.receiver.track.kind);if(t){await tr.sender.replaceTrack(t);tr.direction="sendonly"}else tr.direction="inactive"}
+        await pc.setLocalDescription(await pc.createAnswer());send({t:"sig",d:{s:pc.localDescription}})}
+      else if(pc){await pc.setRemoteDescription(d.s)}
+      for(const c of pend.splice(0))pc.addIceCandidate(c).catch(()=>{});
+    }else if(d.c&&pc){pc.remoteDescription?pc.addIceCandidate(d.c).catch(()=>{}):pend.push(d.c)}}
+  else if(m.t==="left"){if(role==="host"){if(pc){pc.close();pc=null}$("#hTela").innerHTML="<span>O jogador saiu. Aguardando novo jogador.</span>";estado("Aguardando jogador");say($("#msgH"),"O jogador saiu da sala. O código continua válido.",1)}else{estado("Sala encerrada","off");say($("#msgG"),"A staff encerrou a sala.")}}
+  else if(m.t==="error"){if(local){local.getTracks().forEach(t=>t.stop());local=null}if(ws)ws.close();say($("#msgHome"),m.m)}
+}
+function sair(){role=null;if(ws){ws.onclose=null;ws.close();ws=null}clearInterval(ping);if(pc){pc.close();pc=null}if(local){local.getTracks().forEach(t=>t.stop());local=null}
+  $("#hTela").innerHTML="<span>A tela do jogador aparece aqui assim que ele conectar.</span>";$("#gTela").innerHTML="<span>Prévia da sua tela</span>";
+  $("#hSt").className=$("#gSt").className="st";$("#hSt").textContent="Aguardando jogador";cx.forEach(b=>b.value="");[$("#msgH"),$("#msgG"),$("#msgHome")].forEach(m=>say(m,""));view(null)}
+
+$("#bCriar").onclick=async()=>{
+  if(!$("#nome").value.trim())return say($("#msgHome"),"Digite seu nome para continuar.");
+  if(!window.RTCPeerConnection)return say($("#msgHome"),"Este navegador não suporta a transmissão. Use Chrome, Edge ou Firefox atualizado.");
+  say($("#msgHome"),"Criando sala…",1);
+  try{await conectar();send({t:"create"})}catch(e){say($("#msgHome"),"Não foi possível falar com o servidor. Tente de novo em instantes.")}};
+$("#bEntrar").onclick=async()=>{
+  const c=codigo();
+  if(!$("#nome").value.trim())return say($("#msgHome"),"Digite seu nome para continuar.");
+  if(c.length<6)return say($("#msgHome"),"Preencha os 6 caracteres do código da sala.");
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)return say($("#msgHome"),"Este navegador não permite compartilhar a tela. Use o computador com Chrome, Edge ou Firefox (o site precisa abrir em https).");
+  try{local=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true})}catch(e){return say($("#msgHome"),"Você precisa permitir o compartilhamento de tela para continuar.")}
+  say($("#msgHome"),"Entrando na sala…",1);
+  try{await conectar();send({t:"join",code:c})}catch(e){local.getTracks().forEach(t=>t.stop());local=null;say($("#msgHome"),"Não foi possível falar com o servidor. Tente de novo em instantes.")}};
+$("#bSairH").onclick=sair;$("#bSairG").onclick=sair;
+$("#bCopia").onclick=async e=>{const t=[...$("#hCodigo").children].map(s=>s.textContent).join("");try{await navigator.clipboard.writeText(t)}catch(_){}const o=e.target.textContent;e.target.textContent="Copiado";setTimeout(()=>e.target.textContent=o,1600)};
+</script>
+</body>
+</html>
